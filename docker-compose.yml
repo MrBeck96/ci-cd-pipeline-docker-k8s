@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # Node.js Application Service
+  app:
+    image: my_web_app
+    ports:
+      - "5000" 
+    environment:
+      - DATABASE_URL=postgresql://user:postgres_password@db:5432/mydatabase
+    depends_on:
+      - db 
+
+  # PostgreSQL Database Service
+  db:
+    image: postgres:16-alpine 
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD= /run/secrets/postgres_password
+      - POSTGRES_DB=mydatabase
+    secrets:
+      - postgres_password
+
+# PostgreSQL Database Password
+secrets:
+  postgres_password:
+    file: password.txt
